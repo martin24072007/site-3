@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Red Bull Racing — Fórmula 1</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icone.png">
+  <link rel="apple-touch-icon" href="../icone.png">
+  <link href="https://fonts.googleapis.com/css3?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+/* Styles for Red Bull Racing demo site */
+:root{
+  --bg:#05060a;
+  --card:#0b1220cc;
+  --accent:#ffcc00;
+  --muted:#bfc9d9;
+  --glass: rgba(255,255,255,0.05);
+  --container:1200px;
+  --gap:1.25rem;
+}
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+  background:linear-gradient(180deg,#02030b 0%, #071028 60%);
+  color:#eef2ff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+.container{max-width:var(--container);margin:0 auto;padding:2rem;}
+
+/* Header / Nav */
+.site-header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(2,6,23,0.9),transparent)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:1rem}
+.brand{font-weight:800;color:var(--accent);text-decoration:none;font-size:1.125rem}
+.nav-links{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.nav-links a{color:var(--muted);text-decoration:none;padding:.5rem .75rem;border-radius:8px;transition:all .25s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+.menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted);padding:.5rem .75rem;border-radius:8px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 480px;gap:2rem;align-items:center;padding:3rem 0}
+.hero .title{font-size:clamp(2rem,4vw,3rem);margin:0 0 .4rem}
+.hero .subtitle{color:var(--muted);margin:0 0 1.1rem}
+.cta{display:inline-block;background:var(--accent);color:#071021;padding:.6rem 1rem;border-radius:10px;text-decoration:none;font-weight:600;box-shadow:0 6px 18px rgba(255,204,0,0.12);transition:transform .18s}
+.cta:hover{transform:translateY(-3px)}
+.hero-image img{width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 20px 40px rgba(2,6,23,0.6);transform:translateY(0);transition:transform .6s ease}
+
+/* Sections */
+h2{font-size:1.5rem;margin-bottom:.5rem}
+.lead{color:var(--muted);}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Cards and Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.5);transition:transform .25s, box-shadow .25s}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:.75rem}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 40px rgba(2,6,23,0.55)}
+
+/* Driver */
+.driver-grid{display:grid;grid-template-columns:360px 1fr;gap:1.5rem;align-items:center}
+.driver-images img{width:100%;border-radius:12px;margin-bottom:.75rem;box-shadow:0 14px 30px rgba(2,6,23,0.5)}
+.driver-bio ul{list-style:none;padding:0;margin:1rem 0}
+.driver-bio li{margin-bottom:.5rem}
+.note{color:var(--muted);font-size:.95rem}
+
+/* Footer */
+.site-footer{border-top:1px solid rgba(255,255,255,0.02);padding:1.5rem 0;margin-top:2rem;color:var(--muted)}
+
+/* Responsive */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr 360px;gap:1.25rem}
+}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;}
+  .driver-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .card img{height:220px}
+}
+@media(max-width:680px){
+  /* mobile sliding menu */
+  .menu-toggle{display:block}
+  .nav-links{display:flex;flex-direction:column;gap:0.5rem;position:fixed;right:0;top:0;width:72%;max-width:360px;height:100vh;padding:3.5rem 1.25rem;background:linear-gradient(180deg, rgba(2,6,23,0.98), rgba(2,6,23,0.96));box-shadow:-12px 0 30px rgba(0,0,0,0.6);transform:translateX(100%);transition:transform .28s ease,opacity .2s;z-index:120}
+  .nav.open .nav-links{transform:translateX(0)}
+  .nav-links a{padding:.75rem 0;display:block}
+  .hero-image{order:2}
+  .hero-content{text-align:center}
+  .container{padding:1rem}
+  .driver-images{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .driver-images img{height:140px;object-fit:cover}
+  .card img{height:180px}
+}
+
+/* Image and layout polish */
+.card img{width:100%;height:auto;max-height:260px;object-fit:cover}
+.hero-image img{max-height:480px;object-fit:cover;object-position:center}
+.driver-images img{width:100%;height:auto}
+
+/* Disable hover transforms on touch devices for safer UX */
+@media (hover: none){
+  .card:hover{transform:none;box-shadow:0 8px 22px rgba(2,6,23,0.45)}
+}
+
+/* Accessibility & polish */
+.brand{z-index:130}
+.nav-links a{color:var(--muted);}
+.menu-toggle{z-index:140}
+
+/* When menu open, avoid background scroll on mobile */
+body.menu-open{overflow:hidden}
+
+/* Hero spacing polish */
+.hero{padding:clamp(1.25rem,4vw,3rem) 0}
+.hero .title{font-size:clamp(1.6rem,5vw,2.6rem)}
+
+/* Slightly larger touch targets */
+.nav-links a{padding:.9rem 0 .9rem .25rem;border-radius:6px}
+
+/* Small helpers */
+.container{padding-inline:clamp(1rem,4vw,2rem)}
+
+
+
+/* Subtle animation for hero image on scroll (parallax) */
+.hero-image img.parallax{transform:translateY(-18px) scale(1.02)}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#">Red Bull Racing</a>
+      <ul id="main-navigation" class="nav-links" role="navigation">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#carros">Carros</a></li>
+        <li><a href="#max">Max Verstappen</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content container">
+        <h1 class="title">Red Bull Racing</h1>
+        <p class="subtitle">Velocidade. Inovação. Dominação.</p>
+        <a href="#carros" class="cta">Conheça os carros</a>
+      </div>
+      <div class="hero-image" aria-hidden="true">
+        <img src="../F1-verstappen-italia-2023-TL1-sexta.jpg" alt="Carro de corrida Red Bull na pista" loading="lazy">
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="sobre" class="about container reveal">
+      <h2>Sobre a equipe</h2>
+      <p>Fundada para competir no mais alto nível do automobilismo, a Red Bull Racing é conhecida por sua abordagem agressiva em engenharia e estratégia, além de um histórico recente de sucesso nas pistas. A equipe combina aerodinâmica de ponta, potência e pilotos excepcionais para conquistar vitórias.</p>
+    </section>
+
+    <section id="carros" class="cars container">
+      <h2>Carros</h2>
+      <p class="lead">Uma seleção de imagens e destaques dos carros da Red Bull, com comentários técnicos e históricos.</p>
+
+      <div class="grid">
+        <article class="card reveal">
+          <img src="../red-bull-lancava-primeiro-carro-em-2005-1476.jpg" alt="Primeiro carro Red Bull" loading="lazy">
+          <h3>Primeiros passos (2005)</h3>
+          <p>O carro de estreia da Red Bull marcou a entrada da marca no grid. Ele destacou a ambição da equipe com uma base para evoluções rápidas em aerodinâmica e suspensão.</p>
+        </article>
+
+        <article class="card reveal">
+          <img src="../formula-1-red-bull-racing-laun-3.jpg" alt="Carro Red Bull mostrado em estúdio" loading="lazy">
+          <h3>Design e livery</h3>
+          <p>A icônica pintura e o design do chassi são otimizados para reduzir arrasto e maximizar performance em curvas rápidas — a chave do sucesso em circuitos modernos.</p>
+        </article>
+
+        <article class="card reveal">
+          <img src="../FLKmA47WYAI91Ji.jpg" alt="Carro Red Bull mostrando detalhes da asa traseira" loading="lazy">
+          <h3>Detalhes técnicos</h3>
+          <p>A asa traseira, difusor e a suspensão são ajustados circuito a circuito; pequenas mudanças fazem grandes diferenças no equilíbrio e na velocidade de curva.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="max" class="driver container">
+      <h2>Max Verstappen</h2>
+      <div class="driver-grid">
+        <div class="driver-images">
+          <img src="../pole-man-max-verstappen-red-bu.jpg" alt="Max Verstappen na pole" class="reveal" loading="lazy">
+          <img src="../max-3.jpg" alt="Max Verstappen celebrando" class="reveal" loading="lazy">
+        </div>
+        <div class="driver-bio reveal">
+          <h3>Sobre Max</h3>
+          <p>Max Verstappen é um dos pilotos mais talentosos e agressivos da sua geração. Conhecido pela habilidade de extrair o máximo do carro em condições adversas e por sua capacidade de tomar decisões rápidas na pista, Verstappen já conquistou diversos títulos e numerosas vitórias.</p>
+          <ul>
+            <li><strong>Estilo:</strong> Agressivo e preciso</li>
+            <li><strong>Presas:</strong> Excelente na recuperação de posições e ultrapassagens limpas</li>
+            <li><strong>Conquistas:</strong> Múltiplos campeonatos e recordes de vitórias</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Red Bull Racing — Site demonstrativo. Conteúdo criado para fins informativos.</p>
+    </div>
+  </footer>
+
+  <script>
+// Script for interactions and animations
+document.addEventListener('DOMContentLoaded', ()=>{
+  // set year
+  const year = document.getElementById('year');
+  if(year) year.textContent = new Date().getFullYear();
+
+  // menu toggle for mobile (improved, accessible)
+  const btn = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+  const navAnchorLinks = document.querySelectorAll('.nav-links a');
+
+  btn?.addEventListener('click', ()=>{
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    nav?.classList.toggle('open');
+    document.body.classList.toggle('menu-open', !expanded);
+  });
+
+  // close menu when a link is clicked (mobile)
+  navAnchorLinks.forEach(link => link.addEventListener('click', ()=>{
+    if(window.innerWidth <= 680){
+      btn?.setAttribute('aria-expanded','false');
+      nav?.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    }
+  }));
+
+  // close on Escape
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      btn?.setAttribute('aria-expanded','false');
+      nav?.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    }
+  });
+
+  // click outside to close (mobile)
+  document.addEventListener('click', (e)=>{
+    if(!nav?.contains(e.target) && !btn?.contains(e.target)){
+      btn?.setAttribute('aria-expanded','false');
+      nav?.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    }
+  });
+
+  // intersection observer for reveal animations
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    })
+  },{threshold:0.15});
+
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // parallax effect for hero image
+  const heroImg = document.querySelector('.hero-image img');
+  window.addEventListener('scroll', ()=>{
+    if(!heroImg) return;
+    const scrolled = window.scrollY;
+    // small translate for parallax
+    heroImg.style.transform = `translateY(${Math.min(scrolled/20, 30)}px)`;
+  });
+});
+  </script>
+</body>
+</html>
